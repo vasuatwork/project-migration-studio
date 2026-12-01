@@ -1,0 +1,105 @@
+{
+  "source": "code-archive",
+  "artifact": "service-provider-website.zip",
+  "reference": "https://www.weprice1.com/",
+  "capabilities": [
+    {
+      "capability": "application-code",
+      "source": "React 19 code archive with public marketing, auth, onboarding, and provider dashboard routes",
+      "outcome": "Rebuild the public WePrice experience and provider portal on the existing TanStack Start stack",
+      "status": "in_progress",
+      "next_action": "Implement and verify routes from the archive and current public reference"
+    },
+    {
+      "capability": "database-schema",
+      "source": "No schema or migrations found; the app calls the WePrice API at weprice1.com/api/v1",
+      "outcome": "Move app-owned records to Lovable Cloud and recreate the needed tables and access rules",
+      "status": "pending",
+      "next_action": "Derive the schema from the provider workflows before enabling data screens"
+    },
+    {
+      "capability": "application-records",
+      "source": "No record export included in the archive",
+      "outcome": "Import available service, provider, booking, review, payment, and content records without changing their values",
+      "status": "pending",
+      "next_action": "Request sanitized CSV or JSON exports after the preview"
+    },
+    {
+      "capability": "auth-identities",
+      "source": "Google ID-token login, API-issued provider tokens, and Firebase identity references; no user export included",
+      "outcome": "Replace source authentication with Lovable Cloud Auth and map exported identities to their existing records",
+      "status": "pending",
+      "next_action": "Implement Cloud sign-in and request user identity/profile exports after the preview"
+    },
+    {
+      "capability": "authorization",
+      "source": "Provider token route guard and onboarding-completion gate; data ownership is enforced by the source API",
+      "outcome": "Enforce signed-in ownership in Cloud policies and protected app actions",
+      "status": "pending",
+      "next_action": "Define owner-scoped policies alongside the schema"
+    },
+    {
+      "capability": "uploaded-file-bytes",
+      "source": "Archive contains bundled theme and app images; no separate user-upload export was found",
+      "outcome": "Preserve assets required by the rebuilt pages; keep unavailable user uploads pending",
+      "status": "pending",
+      "next_action": "Copy only source images used by the rebuilt screens and request missing upload bytes after the preview"
+    },
+    {
+      "capability": "external-providers",
+      "source": "Google Maps, Firebase Firestore chat, and the source WePrice API",
+      "outcome": "Keep Google Maps where needed; replace Firebase chat and source auth/data calls with Lovable Cloud",
+      "status": "pending",
+      "next_action": "Request a Maps key through the secure secret form only if live map verification needs it"
+    },
+    {
+      "capability": "public-endpoints",
+      "source": "Public service/content reads and signed-in provider API calls on weprice1.com/api/v1",
+      "outcome": "Recreate app-owned reads and writes in Lovable Cloud while preserving public access boundaries",
+      "status": "pending",
+      "next_action": "Complete the endpoint inventory and match routes to Cloud data access"
+    },
+    {
+      "capability": "callbacks-and-webhooks",
+      "source": "No webhook or callback routes identified in the archive",
+      "outcome": "No callback behavior identified for migration",
+      "status": "not_applicable",
+      "next_action": null
+    },
+    {
+      "capability": "scheduled-jobs",
+      "source": "No background schedules identified; provider calendar and external bookings are user-facing features",
+      "outcome": "Recreate calendar and external-booking screens as app functionality, not as background jobs",
+      "status": "pending",
+      "next_action": "Include calendar workflows in the provider portal rebuild"
+    },
+    {
+      "capability": "secrets",
+      "source": "Source .env was excluded; archive manifest lists Google Maps keys and a Google client ID",
+      "outcome": "Do not copy source credentials; use managed Cloud sign-in and secure storage for any retained Maps key",
+      "status": "pending",
+      "next_action": "Collect only required Maps values through the secure secret form before live verification"
+    },
+    {
+      "capability": "private-provider-reference",
+      "source": "Private provider pages require sign-in; the user has not supplied a signed-in visual reference yet",
+      "outcome": "Match the private screens and interactions to the source site",
+      "status": "waiting_on_user",
+      "next_action": "Use the requested screenshots or recording with customer details hidden"
+    },
+    {
+      "capability": "cutover",
+      "source": "Current WePrice site and API remain the reference system",
+      "outcome": "Leave the original site, accounts, API, and domain untouched until an explicit cutover decision",
+      "status": "pending",
+      "next_action": "Verify the replacement before planning any cutover"
+    },
+    {
+      "capability": "verification",
+      "source": "No migrated application has been implemented or exercised yet",
+      "outcome": "Verify route rendering, signed-in provider workflows, new writes, and access isolation",
+      "status": "pending",
+      "next_action": "Complete browser and Cloud verification after implementation and required exports are available"
+    }
+  ]
+}

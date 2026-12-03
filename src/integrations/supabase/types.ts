@@ -14,7 +14,337 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      provider_bookings: {
+        Row: {
+          booking_at: string | null
+          created_at: string
+          customer_name: string
+          id: string
+          notes: string
+          provider_id: string
+          quoted_amount: number | null
+          service_address: string
+          service_name: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_at?: string | null
+          created_at?: string
+          customer_name?: string
+          id?: string
+          notes?: string
+          provider_id: string
+          quoted_amount?: number | null
+          service_address?: string
+          service_name?: string
+          status?: string
+        }
+        Update: {
+          booking_at?: string | null
+          created_at?: string
+          customer_name?: string
+          id?: string
+          notes?: string
+          provider_id?: string
+          quoted_amount?: number | null
+          service_address?: string
+          service_name?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      provider_company_documents: {
+        Row: {
+          created_at: string
+          document_type: string
+          file_name: string
+          file_path: string
+          id: string
+          provider_id: string
+          review_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          document_type?: string
+          file_name: string
+          file_path: string
+          id?: string
+          provider_id: string
+          review_status?: string
+        }
+        Update: {
+          created_at?: string
+          document_type?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          provider_id?: string
+          review_status?: string
+        }
+        Relationships: []
+      }
+      provider_messages: {
+        Row: {
+          conversation_key: string
+          customer_name: string
+          direction: string
+          id: string
+          message_text: string
+          provider_id: string
+          sent_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_key: string
+          customer_name?: string
+          direction?: string
+          id?: string
+          message_text: string
+          provider_id: string
+          sent_at?: string
+        }
+        Update: {
+          conversation_key?: string
+          customer_name?: string
+          direction?: string
+          id?: string
+          message_text?: string
+          provider_id?: string
+          sent_at?: string
+        }
+        Relationships: []
+      }
+      provider_notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          provider_id: string
+          read_at: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          provider_id: string
+          read_at?: string | null
+          title: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          provider_id?: string
+          read_at?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
+      provider_payments: {
+        Row: {
+          amount: number
+          booking_id: string | null
+          created_at: string
+          id: string
+          paid_at: string | null
+          provider_id: string
+          service_name: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number
+          booking_id?: string | null
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          provider_id: string
+          service_name?: string
+          status?: string
+        }
+        Update: {
+          amount?: number
+          booking_id?: string | null
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          provider_id?: string
+          service_name?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      provider_profiles: {
+        Row: {
+          company_name: string | null
+          created_at: string
+          email: string
+          full_name: string
+          onboarding_step: number
+          phone: string | null
+          profile_complete: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_name?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          onboarding_step?: number
+          phone?: string | null
+          profile_complete?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company_name?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          onboarding_step?: number
+          phone?: string | null
+          profile_complete?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      provider_reviews: {
+        Row: {
+          created_at: string
+          customer_name: string
+          id: string
+          provider_id: string
+          rating: number
+          review_text: string
+          service_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_name?: string
+          id?: string
+          provider_id: string
+          rating: number
+          review_text?: string
+          service_name?: string
+        }
+        Update: {
+          created_at?: string
+          customer_name?: string
+          id?: string
+          provider_id?: string
+          rating?: number
+          review_text?: string
+          service_name?: string
+        }
+        Relationships: []
+      }
+      provider_service_areas: {
+        Row: {
+          city: string
+          created_at: string
+          id: string
+          postcode: string
+          provider_id: string
+          travel_radius: number
+        }
+        ComputedFields: never
+        Insert: {
+          city: string
+          created_at?: string
+          id?: string
+          postcode?: string
+          provider_id: string
+          travel_radius?: number
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          id?: string
+          postcode?: string
+          provider_id?: string
+          travel_radius?: number
+        }
+        Relationships: []
+      }
+      provider_services: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          price_from: number | null
+          provider_id: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          price_from?: number | null
+          provider_id: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          price_from?: number | null
+          provider_id?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      provider_working_hours: {
+        Row: {
+          created_at: string
+          ends_at: string | null
+          id: string
+          is_available: boolean
+          notice_hours: number
+          provider_id: string
+          starts_at: string | null
+          weekday: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          is_available?: boolean
+          notice_hours?: number
+          provider_id: string
+          starts_at?: string | null
+          weekday: number
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          is_available?: boolean
+          notice_hours?: number
+          provider_id?: string
+          starts_at?: string | null
+          weekday?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
